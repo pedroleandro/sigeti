@@ -11,10 +11,12 @@ RUN apt-get update && apt-get install -y \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
+# Composer copiado da imagem oficial
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
 # Habilita mod_rewrite do Apache (necessário para o .htaccess funcionar)
 RUN a2enmod rewrite
 
-# Configura o Apache para permitir .htaccess na pasta do projeto
 # Configura o Apache para permitir .htaccess na pasta do projeto
 RUN echo '<Directory /var/www/html/sigeti>\n\
     AllowOverride All\n\
